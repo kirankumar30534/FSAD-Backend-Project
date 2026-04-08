@@ -46,5 +46,9 @@ public class Student {
 	public void setContact(String contact) {
 	    this.contact = contact;  
 	}
+	public int getId() {
+		return id;
+	}
+	
     
 }

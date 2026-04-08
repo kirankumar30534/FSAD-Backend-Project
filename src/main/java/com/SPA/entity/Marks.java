@@ -9,30 +9,58 @@ public class Marks {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     @ManyToOne
-    @JoinColumn(name = "student_id")
+    @JoinColumn(name = "student_id", nullable = false)
     private Student student;
 
     @ManyToOne
-    @JoinColumn(name = "subject_id")
+    @JoinColumn(name = "subject_id", nullable = false)
     private Subject subject;
 
-    private double marksObtained;
-    private double maxMarks;
+    @Column(nullable = false)
+    private int marksObtained;
 
-    // Getters and Setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    @Column(nullable = false)
+    private int maxMarks;
 
-    public Student getStudent() { return student; }
-    public void setStudent(Student student) { this.student = student; }
+    public int getId() {
+        return id;
+    }
 
-    public Subject getSubject() { return subject; }
-    public void setSubject(Subject subject) { this.subject = subject; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public double getMarksObtained() { return marksObtained; }
-    public void setMarksObtained(double marksObtained) { this.marksObtained = marksObtained; }
+    public Student getStudent() {
+        return student;
+    }
 
-    public double getMaxMarks() { return maxMarks; }
-    public void setMaxMarks(double maxMarks) { this.maxMarks = maxMarks; }
+    public void setStudent(Student student) {
+        this.student = student;
+    }
+
+    public Subject getSubject() {
+        return subject;
+    }
+
+    public void setSubject(Subject subject) {
+        this.subject = subject;
+    }
+
+    public int getMarksObtained() {
+        return marksObtained;
+    }
+
+    public void setMarksObtained(int marksObtained) {
+        this.marksObtained = marksObtained;
+    }
+
+    public int getMaxMarks() {
+        return maxMarks;
+    }
+
+    public void setMaxMarks(int maxMarks) {
+        this.maxMarks = maxMarks;
+    }
 }

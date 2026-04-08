@@ -32,25 +32,18 @@ public class StudentServiceImp implements StudentService {
         return studentRepository.findById(id).orElse(null);
     }
 
-    // Subject operations
     @Override
     public List<Subject> getAllSubjects() {
         return subjectRepository.findAll();
     }
 
-    // Marks operations
     @Override
     public List<Marks> getMarksByStudent(int studentId) {
-        return marksRepository.findByStudent(
-            studentRepository.findById(studentId).orElse(null)
-        );
+        return marksRepository.findByStudent_Id(studentId);
     }
-    
-    
-    //student login
+
     @Override
-    public String studentRegistration(Student student)
-    {
+    public String studentRegistration(Student student) {
         studentRepository.save(student);
         return "Student Registered Successfully";
     }
